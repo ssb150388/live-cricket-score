@@ -1,0 +1,96 @@
+<div class="home-container">
+  <div class="home-content">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="matchId" 
+        placeholder="Enter Match ID"
+        (keyup.enter)="searchMatch()"
+        class="input-field"
+      />
+      <button (click)="searchMatch()" class="search-btn">Search</button>
+    </div>
+
+    <div *ngIf="loading$ | async" class="loading">
+      <p>Loading match details...</p>
+    </div>
+
+    <div *ngIf="(match$ | async) as match" class="info-card">
+      <div class="info-row">
+        <span class="value">{{ match.description }}</span>
+      </div>
+      <div class="info-row">
+        <span class="value">{{ match.type }} ({{ match.type_international }})</span>
+      </div>
+      <div class="info-row">
+        <span class="value">{{ match.ground }}</span>
+      </div>
+      <div class="info-row">
+        <span class="value status" [class.live]="match.status === 'current'">
+          {{ match.status === 'current' ? '🔴 LIVE' : '✅ ' + match.status }}
+        </span>
+      </div>
+      <div class="info-row" *ngIf="match.result">
+        <span class="value result">{{ match.result }}</span>
+      </div>
+
+      <div class="centre-section" *ngIf="match.centre">
+        <div class="batting" *ngIf="match?.centre?.batting?.length">
+          <h3>Batting</h3>
+          <div class="mini-card" *ngFor="let batter of match.centre.batting">
+            <div class="name-line">
+              <span class="name">{{ batter.name }}</span>
+              <span class="notout" *ngIf="batter.notout">(not out)</span>
+            </div>
+            <div class="line">{{ batter.runs }} ({{ batter.balls }}) · SR: {{ batter.strike_rate }}</div>
+          </div>
+        </div>
+
+        <div class="bowling" *ngIf="match?.centre?.bowling?.length">
+          <h3>Bowling</h3>
+          <div class="mini-card" *ngFor="let bowler of match.centre.bowling">
+            <div class="name-line">
+              <span class="name">{{ bowler.name }}</span>
+            </div>
+            <div class="line">Overs: {{ bowler.overs }} · Wickets: {{ bowler.wickets }} · Econ: {{ bowler.econ }}</div>
+            <div class="line">Maidens: {{ bowler.maidens }} · Runs: {{ bowler.runs ?? '–' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Commentary Section -->
+    <div class="commentary" *ngIf="balls$">
+      <h2>🔴 Live Commentary</h2>
+      
+      <div class="balls-container">
+        <div *ngIf="(balls$ | async) as balls; else noBalls">
+          <div *ngIf="balls.length === 0" class="no-data">
+            <p>No commentary available</p>
+          </div>
+          <div class="ball-card" *ngFor="let ball of balls">
+            <div class="ball-header">
+              <span class="over" *ngIf="ball.over">Over: {{ ball.over }}</span>
+            </div>
+            <div class="ball-info">
+              <div class="players" *ngIf="ball.players">
+                <strong>👥</strong> {{ ball.players }}
+              </div>
+              <div class="event" *ngIf="ball.event" [class.four]="ball.event === 'FOUR'" [class.six]="ball.event === 'SIX'">
+                <strong>📍</strong> {{ ball.event }}
+              </div>
+            </div>
+            <div class="commentary-text" *ngIf="ball.commentary">
+              {{ ball.commentary }}
+            </div>
+          </div>
+        </div>
+        <ng-template #noBalls>
+          <div class="no-data">
+            <p>No commentary available</p>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

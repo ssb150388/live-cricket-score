@@ -1,0 +1,29 @@
+<div class="commentary">
+  <h2>🔴 Live Commentary</h2>
+  
+  <div *ngIf="loading" class="loading">
+    <p>Loading commentary...</p>
+  </div>
+
+  <div class="balls-container">
+    <div *ngIf="!(loading) && ((balls$ | async)?.length === 0 || !(balls$ | async))" class="no-data">
+      <p>No commentary available</p>
+    </div>
+    <div class="ball-card" *ngFor="let ball of (balls$ | async)">
+      <div class="ball-header">
+        <span class="over" *ngIf="ball.over">Over: {{ ball.over }}</span>
+      </div>
+      <div class="ball-info">
+        <div class="players" *ngIf="ball.players">
+          <strong>👥</strong> {{ ball.players }}
+        </div>
+        <div class="event" *ngIf="ball.event" [class.four]="ball.event === 'FOUR'" [class.six]="ball.event === 'SIX'">
+          <strong>📍</strong> {{ ball.event }}
+        </div>
+      </div>
+      <div class="commentary-text" *ngIf="ball.commentary">
+        {{ ball.commentary }}
+      </div>
+    </div>
+  </div>
+</div>

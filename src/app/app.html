@@ -1,0 +1,61 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * Cricket Score App * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+<style>
+  :host {
+    --gray-900: oklch(19.37% 0.006 300.98);
+    --gray-700: oklch(36.98% 0.014 302.71);
+    --bright-blue: oklch(51.01% 0.274 263.83);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+
+  nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 1rem;
+  }
+
+  nav a {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--gray-700);
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background-color: #f3f4f6;
+    color: var(--bright-blue);
+  }
+
+  nav a.active {
+    color: var(--bright-blue);
+    border-bottom: 2px solid var(--bright-blue);
+  }
+
+  .content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+</style>
+
+<main>
+  <nav>
+    <a routerLink="/" class="home-link">🏏 Home</a>
+    <a routerLink="/match-details/1490236" routerLinkActive="active">Match Details</a>
+  </nav>
+  
+  <div class="content">
+    <router-outlet />
+  </div>
+</main>
