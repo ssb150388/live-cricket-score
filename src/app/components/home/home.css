@@ -11,7 +11,7 @@
   background: transparent;
   border-radius: 12px;
   padding: 0;
-  max-width: 500px;
+  max-width: 80%;
   width: 100%;
   box-shadow: none;
   text-align: left;
@@ -89,4 +89,28 @@
 .info-section a:hover {
   color: #764ba2;
   text-decoration: underline;
+}
+
+.ball-card {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.ball-card:last-child {
+  border-bottom: none;
+}
+
+.current-summary {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+.pre-text,
+.post-text {
+  color: #007bff;
+  margin: 0.5rem 0;
 }

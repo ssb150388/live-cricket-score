@@ -1,0 +1,27 @@
+<div class="test-container">
+  <div class="test-content">
+    <h1>ESPN Cricinfo JSON Test</h1>
+    
+    <div class="input-section">
+      <input 
+        type="text" 
+        [(ngModel)]="matchId" 
+        placeholder="Enter Match ID"
+        class="input-field"
+      />
+      <button (click)="fetchJson()" class="fetch-btn">Fetch JSON</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <p>Loading...</p>
+    </div>
+
+    <div *ngIf="error" class="error">
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="jsonData" class="json-output">
+      <pre>{{ jsonData | json }}</pre>
+    </div>
+  </div>
+</div>

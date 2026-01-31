@@ -9,6 +9,8 @@ export interface Ball {
   runs?: number;
   wicket?: boolean;
   commentary?: string;
+  pre_text?: string;
+  post_text?: string;
   players?: string;
   event?: string;
 }
@@ -37,16 +39,22 @@ export interface Match {
   type: string;
   type_international: string;
   ground: string;
-  status: 'current' | 'completed' | 'upcoming';
+  status: string;
   result?: string;
+  current_summary?: string;
+  current_summary_abbreviation?: string;
   centre?: {
     batting: BattingCard[];
     bowling: BowlingCard[];
   };
 }
 
-interface BallsResponse {
+export interface MatchBundleResponse {
   balls: Ball[];
+  centre: {
+    batting: BattingCard[];
+    bowling: BowlingCard[];
+  };
   match: Match;
   success: boolean;
   total_balls: number;
@@ -56,25 +64,19 @@ interface BallsResponse {
   providedIn: 'root',
 })
 export class MatchService {
-  private apiUrl = 'http://localhost:5000/api/match';
+  private apiUrl = 'http://localhost:5000/api';
 
   constructor(private http: HttpClient) {}
 
-  getMatchDetails(): Observable<Match> {
-    return this.getMatchDetailsById('1490236');
-  }
-
   getMatchDetailsById(matchId: string): Observable<Match> {
-    return this.http.get<Match>(`${this.apiUrl}/${matchId}/summary`);
-  }
-
-  getBalls(): Observable<Ball[]> {
-    return this.getBallsById('1490236');
+    return this.getMatchBundleById(matchId).pipe(map((response) => response.match));
   }
 
   getBallsById(matchId: string): Observable<Ball[]> {
-    return this.http
-      .get<BallsResponse>(`${this.apiUrl}/${matchId}/commentary`)
-      .pipe(map((response) => response.balls));
+    return this.getMatchBundleById(matchId).pipe(map((response) => response.balls));
+  }
+
+  getMatchBundleById(matchId: string): Observable<MatchBundleResponse> {
+    return this.http.get<MatchBundleResponse>(`${this.apiUrl}/match/${matchId}`);
   }
 }
