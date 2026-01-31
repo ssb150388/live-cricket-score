@@ -35,6 +35,10 @@
       </div>
 
       <div class="centre-section" *ngIf="match.centre">
+        <div class="current-summary" *ngIf="match.current_summary">
+          {{ match.current_summary }}
+        </div>
+
         <div class="batting" *ngIf="match?.centre?.batting?.length">
           <h3>Batting</h3>
           <div class="mini-card" *ngFor="let batter of match.centre.batting">
@@ -72,6 +76,9 @@
             <div class="ball-header">
               <span class="over" *ngIf="ball.over">Over: {{ ball.over }}</span>
             </div>
+            <div class="post-text" *ngIf="ball.post_text">
+              {{ ball.post_text }}
+            </div>
             <div class="ball-info">
               <div class="players" *ngIf="ball.players">
                 <strong>👥</strong> {{ ball.players }}
@@ -82,6 +89,9 @@
             </div>
             <div class="commentary-text" *ngIf="ball.commentary">
               {{ ball.commentary }}
+            </div>
+            <div class="pre-text" *ngIf="ball.pre_text">
+              {{ ball.pre_text }}
             </div>
           </div>
         </div>
